@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="magictech"
+version="0.1.0"
+displayName="Magic and Technology (Trailer Build)"
+authors="You"
+description='''
+A tiny slice of the Magic and Technology mod, built only to film a trailer:
+rank auras, ranked monsters, essences, and the rune system with mana accumulators.
+'''
+
+[[dependencies.magictech]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.magictech]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"

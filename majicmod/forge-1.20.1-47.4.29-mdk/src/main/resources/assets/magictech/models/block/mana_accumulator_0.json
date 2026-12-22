@@ -1,0 +1,6 @@
+{
+  "parent": "magictech:block/mana_accumulator_base",
+  "textures": {
+    "crystal": "magictech:block/mana_accumulator_0"
+  }
+}

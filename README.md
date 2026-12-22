@@ -1,14 +1,14 @@
 # Magic and Technology: Trailer Build
 
-A small slice of your mod, built only so you can film a trailer. It is **not** the full mod. It targets **Minecraft 1.20.1 with Forge** (the same setup as Tune Control).
+A small slice of my mod, built only so you can film a trailer. It is **not** the full mod. It targets **Minecraft 1.20.1 with Forge** (the same setup as Tune Control).
 
-> **Honest note:** this code was written without being able to compile it against Minecraft's real code. I checked the Forge event and network calls against Forge's own source and ran a syntax check, but I could not check every Minecraft method name. If the build prints an `error:` line, copy it to Claude and it will be fixed quickly. The first real test in a game has not happened yet either.
+
 
 ---
 
 ## What is in it
 
-| From your design docs | What you get in the game |
+| From my design docs | What you get in the game |
 |---|---|
 | Rank ladder, rank particles | Every player and every monster has a rank-colored particle aura. Iron grey, Bronze bronze-brown, Silver white, Gold gold, Diamond cyan, Transcendent rainbow. |
 | Monsters have ranks | Monsters get a rank from their species, with occasional stronger or weaker ones. Normal spawns stop at Gold until a Gold+ player is within 128 blocks. Higher ranks have more health and hit harder. |
@@ -22,7 +22,7 @@ A small slice of your mod, built only so you can film a trailer. It is **not** t
 
 ## What is NOT in it (on purpose)
 
-- **Technology beyond the trailer.** Your docs define no tech tiers, machines, energy units or recipes, so the tech in this build is invented to look good on camera (see **Tech machines and power** below). The machine recipes are a hand-written table in `tech/Recipes.java`, and JEI shows them (see **JEI** below). Get the machines from the creative tab or `/mtm kit`.
+- **Technology beyond the trailer.** my docs define no tech tiers, machines, energy units or recipes, so the tech in this build is invented to look good on camera (see **Tech machines and power** below). The machine recipes are a hand-written table in `tech/Recipes.java`, and JEI shows them (see **JEI** below). Get the machines from the creative tab or `/mtm kit`.
 - **Individual 1x2 runes and rune combining.** Only whole diagrams are in. The invisible-explosive-trap example is covered by the Trap Diagram instead.
 - Monster growth over time, party difficulty, mob memory of disguises, near-death breakthroughs, config options.
 
@@ -181,9 +181,9 @@ Treat all of these as placeholders you can change:
 - The species table (Zombie Iron, Creeper Bronze, Enderman Silver, Blaze Gold, Warden Diamond, and so on), "species limit = base rank + 1", the health and damage multipliers, and the size curve.
 - World Potential 1 to 6 (mapped to the highest normal monster rank), World Magic Level 1 to 5, their weights, and 2 mana per second per Magic Level.
 - Essence scan radius (6 blocks), affinity points, and the diminishing returns. The weights are your **unapproved** rarity proposal, kept exactly as written, including Growth in Mythic.
-- The five diagrams (your docs leave the catalog open): their shapes, mana costs (Trap 200, Launch 150, Disguise 300, Healing 250, Anomaly 800; accumulator holds 1000), the Launch and Healing effects, the ingots, the 5 minute disguise, and the 5 second anomaly. The Anomaly Circle is a trailer prop based on "magical anomalies can spawn higher-rank monsters"; your docs do not define it as a rune effect.
+- The five diagrams (my docs leave the catalog open): their shapes, mana costs (Trap 200, Launch 150, Disguise 300, Healing 250, Anomaly 800; accumulator holds 1000), the Launch and Healing effects, the ingots, the 5 minute disguise, and the 5 second anomaly. The Anomaly Circle is a trailer prop based on "magical anomalies can spawn higher-rank monsters"; my docs do not define it as a rune effect.
 - **Drawing (a Trace-Walking style minigame).** Borrowed from Koopa Trace-Walking in Super Mario Odyssey (memorize a shape, then walk it from memory, then get a score). Here: a 6 second memorize window, cyan and red particle feedback, an 80% pass mark, a penalty for stray points inside the square, and the recognition check when the accumulator is placed. The drawing lives in the server's memory, not in the world. Build on **flat ground**.
-- **Tech (all of it).** Energy units (E and E per tick), the list of machines and their roles, the looks, every recipe, the wire rates (32, 128 and 512), the buffer sizes, the 400-tick Essence Reactor burn, the Combustion Dynamo's 20 E per tick, the Solar Array's 8 E per tick, and the Incinerator's 10 E per item. The screen layout, colors and status text are placeholders too. Your docs define none of these.
+- **Tech (all of it).** Energy units (E and E per tick), the list of machines and their roles, the looks, every recipe, the wire rates (32, 128 and 512), the buffer sizes, the 400-tick Essence Reactor burn, the Combustion Dynamo's 20 E per tick, the Solar Array's 8 E per tick, and the Incinerator's 10 E per item. The screen layout, colors and status text are placeholders too. my docs define none of these.
 
 ## Troubleshooting
 

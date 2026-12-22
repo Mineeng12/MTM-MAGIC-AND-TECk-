@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "magictech:block/style_mek_side",
+    "down": "magictech:block/style_mek_top",
+    "up": "magictech:block/style_mek_top",
+    "north": "magictech:block/combustion_dynamo_front",
+    "south": "magictech:block/style_mek_side",
+    "east": "magictech:block/style_mek_side",
+    "west": "magictech:block/style_mek_side"
+  }
+}

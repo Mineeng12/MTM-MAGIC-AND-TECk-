@@ -1,0 +1,36 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "charge": "0"
+      },
+      "apply": {
+        "model": "magictech:block/mana_accumulator_0"
+      }
+    },
+    {
+      "when": {
+        "charge": "1"
+      },
+      "apply": {
+        "model": "magictech:block/mana_accumulator_1"
+      }
+    },
+    {
+      "when": {
+        "charge": "2"
+      },
+      "apply": {
+        "model": "magictech:block/mana_accumulator_2"
+      }
+    },
+    {
+      "when": {
+        "charge": "3"
+      },
+      "apply": {
+        "model": "magictech:block/mana_accumulator_3"
+      }
+    }
+  ]
+}

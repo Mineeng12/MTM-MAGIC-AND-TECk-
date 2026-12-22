@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "magictech:block/style_gt_side",
+    "down": "magictech:block/style_gt_top",
+    "up": "magictech:block/style_gt_top",
+    "north": "magictech:block/alloy_smelter_front_on",
+    "south": "magictech:block/style_gt_side",
+    "east": "magictech:block/style_gt_side",
+    "west": "magictech:block/style_gt_side"
+  }
+}
