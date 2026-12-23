@@ -7,7 +7,7 @@ package com.magictech.power;
 public enum WireTier {
     COPPER("copper_wire", "Copper Wire", 32),
     STEEL("steel_wire", "Steel Wire", 128),
-    ELECTRUM("electrum_wire", "Electrum Wire", 512);
+    bronze("bronze_wire", "Bronze Wire", 512);
 
     public final String id;
     public final String display;

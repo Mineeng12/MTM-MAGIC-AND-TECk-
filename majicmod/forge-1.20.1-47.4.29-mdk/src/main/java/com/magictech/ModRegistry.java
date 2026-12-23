@@ -93,8 +93,8 @@ public final class ModRegistry {
 
     public static final RegistryObject<Item> STEEL_INGOT =
             ITEMS.register("steel_ingot", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> ELECTRUM_INGOT =
-            ITEMS.register("electrum_ingot", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> BRONZE_INGOT =
+            ITEMS.register("bronze_ingot", () -> new Item(new Item.Properties()));
 
     static {
         for (MachineKind k : MachineKind.values()) {
@@ -140,7 +140,7 @@ public final class ModRegistry {
                         MACHINE_ITEMS.values().forEach(i -> output.accept(i.get()));
                         WIRE_ITEMS.values().forEach(i -> output.accept(i.get()));
                         output.accept(STEEL_INGOT.get());
-                        output.accept(ELECTRUM_INGOT.get());
+                        output.accept(BRONZE_INGOT.get());
                     })
                     .build());
 
