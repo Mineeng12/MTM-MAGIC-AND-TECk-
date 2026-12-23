@@ -5,6 +5,7 @@ import com.magictech.block.ManaAccumulatorBlockEntity;
 import com.magictech.item.EssenceOrbItem;
 import com.magictech.item.RuneBookItem;
 import com.magictech.item.SandBagItem;
+import com.magictech.item.StarterBookItem;
 import com.magictech.item.ScrollItem;
 import com.magictech.item.EssenceItem;
 import com.magictech.essence.Essence;
@@ -57,6 +58,8 @@ public final class ModRegistry {
             ITEMS.register("mana_accumulator", () -> new BlockItem(MANA_ACCUMULATOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> SAND_BAG =
             ITEMS.register("sand_bag", () -> new SandBagItem(new Item.Properties().durability(256)));
+    public static final RegistryObject<Item> STARTER_BOOK =
+            ITEMS.register("starter_book", () -> new StarterBookItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> RUNE_BOOK =
             ITEMS.register("rune_book", () -> new RuneBookItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> ESSENCE_ORB =
@@ -127,6 +130,7 @@ public final class ModRegistry {
                     .title(Component.translatable("itemGroup.magictech"))
                     .icon(() -> new ItemStack(RUNE_BOOK.get()))
                     .displayItems((params, output) -> {
+                        output.accept(STARTER_BOOK.get());
                         output.accept(RUNE_BOOK.get());
                         output.accept(SAND_BAG.get());
                         output.accept(MANA_ACCUMULATOR_ITEM.get());

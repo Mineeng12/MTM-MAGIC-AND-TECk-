@@ -25,7 +25,7 @@ public final class Diagram {
     public enum Kind { TRAP, LAUNCH, DISGUISE, HEALING, ANOMALY }
 
     /** Score needed to recognise a diagram (Trace-Walking's first Power Moon needs 80 points too). */
-    public static final int PASS_PERCENT = 80;
+    public static final int PASS_PERCENT = 60;
 
     public static final Diagram TRAP = new Diagram("trap", "Trap Diagram (small 3x3)", Kind.TRAP, 200, new String[]{
             "SSS",

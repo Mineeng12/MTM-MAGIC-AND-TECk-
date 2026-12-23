@@ -95,6 +95,7 @@ dependencies {
 | Item | Use |
 |---|---|
 | **Rune Book** | Holds up to five scrolls. Right-click the ground to project the selected scroll. **Sneak + right-click:** select the next scroll. **Hold a scroll in your other hand and right-click the book** to file it. Right-click the book in the air with an empty other hand to take the selected scroll out. |
+| **Starter Book** | Given once, the first time you join a world. Right-click it to read the guide: ranks, essences, drawing diagrams, the tech and the commands. Esc closes it. |
 | **Diagram Scrolls (5)** | Trap (3x3), Launch Circle (3x3), Disguise Circle (6x6), Healing Ring (6x6), Anomaly Circle (10x10). |
 | **Sand Bag** | Right-click the top of a block to place a point of the drawing. Points join with particle lines, and nothing is left in the world. Right-click a placed point again to remove it. |
 | **Mana Accumulator** | Place it on the **magenta** cell. It collects mana slowly. |
@@ -123,6 +124,9 @@ Right-click a placed Mana Accumulator to read its mana and which diagram it foun
 | `/mtm mana fill` | Fills every Mana Accumulator within 12 blocks. |
 | `/mtm status` | Your rank, disguise, essences and the world properties. |
 | `/mtm runes check` | Runs the rune logic's self-check and prints each check as PASS or FAIL. Needs no world, so you can run it in any world. |
+| `/mtm book give <players>` | Gives the Starter Book again. |
+| `/mtm book reset <players>` | Players get a Starter Book on their next join (the first-join gift is once per player). |
+| `/mtm book check` | Checks the Starter Book's text and its page-splitting self-test. Prints PASS or FAIL for each. |
 
 ---
 

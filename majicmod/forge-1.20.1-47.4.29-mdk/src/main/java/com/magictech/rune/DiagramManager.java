@@ -45,11 +45,11 @@ public final class DiagramManager {
     /** The guide is shown for this many ticks, then it vanishes and the points must be placed from memory. */
     public static final int MEMORIZE_TICKS = 320;
     /** An unplaced drawing is dropped after this many ticks (10 minutes). */
-    private static final long MAX_TICKS = 22000;
+    private static final long MAX_TICKS = 12000;
     /** Players farther than this from the drawing do not see it, and an unplaced drawing is dropped. */
     private static final double REACH = 64.0;
     /** Spacing of the particles along a line, in blocks. */
-    private static final double LINE_STEP = 0.5;
+    private static final double LINE_STEP = 0.01;
 
     private static final DustParticleOptions GUIDE = Fx.dust(0x33E6FF, 0.6f);   // memorize guide, cyan
     private static final DustParticleOptions STROKE = Fx.dust(0xD8FBFF, 0.7f);  // the player's own lines, pale

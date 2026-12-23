@@ -15,4 +15,9 @@ public final class ClientHooks {
         Entity e = mc.level.getEntity(entityId);
         if (e != null) e.refreshDimensions();
     }
+
+    /** Opens the Starter Book pages. Called when a player right-clicks the Starter Book. */
+    public static void openStarterBook() {
+        Minecraft.getInstance().setScreen(new StarterBookScreen());
+    }
 }

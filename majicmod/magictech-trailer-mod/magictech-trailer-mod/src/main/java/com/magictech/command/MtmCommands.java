@@ -3,6 +3,7 @@ package com.magictech.command;
 import com.magictech.MagicTechMod;
 import com.magictech.ModRegistry;
 import com.magictech.block.ManaAccumulatorBlockEntity;
+import com.magictech.book.StarterBook;
 import com.magictech.essence.Essence;
 import com.magictech.essence.EssenceFx;
 import com.magictech.essence.EssenceRoller;
@@ -156,6 +157,15 @@ public final class MtmCommands {
                 .then(Commands.literal("runes")
                         .then(Commands.literal("check").executes(MtmCommands::runesCheck)))
 
+                .then(Commands.literal("book")
+                        .then(Commands.literal("give")
+                                .then(Commands.argument("players", EntityArgument.players())
+                                        .executes(MtmCommands::bookGive)))
+                        .then(Commands.literal("reset")
+                                .then(Commands.argument("players", EntityArgument.players())
+                                        .executes(MtmCommands::bookReset)))
+                        .then(Commands.literal("check").executes(MtmCommands::bookCheck)))
+
                 .then(Commands.literal("kit").executes(MtmCommands::kit))
                 .then(Commands.literal("status").executes(MtmCommands::status));
 
@@ -170,6 +180,45 @@ public final class MtmCommands {
         List<String> lines = RuneSelfCheck.run();
         boolean anyFailed = false;
         for (String line : lines) {
+            if (line.startsWith("FAIL")) {
+                anyFailed = true;
+                ctx.getSource().sendFailure(Component.literal(line));
+            } else {
+                ctx.getSource().sendSuccess(() -> Component.literal(line), false);
+            }
+        }
+        return anyFailed ? 0 : 1;
+    }
+
+    // ------------------------------------------------------------------ starter book
+
+    private static int bookGive(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        int n = 0;
+        for (ServerPlayer p : EntityArgument.getPlayers(ctx, "players")) {
+            StarterBook.give(p);
+            n++;
+        }
+        final int count = n;
+        ctx.getSource().sendSuccess(() -> Component.literal("Gave a Starter Book to " + count + " player(s)."), true);
+        return n;
+    }
+
+    private static int bookReset(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        int n = 0;
+        for (ServerPlayer p : EntityArgument.getPlayers(ctx, "players")) {
+            StarterBook.reset(p);
+            n++;
+        }
+        final int count = n;
+        ctx.getSource().sendSuccess(() -> Component.literal("Reset the Starter Book for " + count
+                + " player(s). They get one on their next join."), true);
+        return n;
+    }
+
+    /** Runs the Starter Book's text checks and the page-splitting self-test. Needs no world. */
+    private static int bookCheck(CommandContext<CommandSourceStack> ctx) {
+        boolean anyFailed = false;
+        for (String line : StarterBook.check()) {
             if (line.startsWith("FAIL")) {
                 anyFailed = true;
                 ctx.getSource().sendFailure(Component.literal(line));
