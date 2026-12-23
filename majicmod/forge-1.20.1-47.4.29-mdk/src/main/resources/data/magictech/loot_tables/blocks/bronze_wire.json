@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "magictech:electrum_wire"
+          "name": "magictech:bronze_wire"
         }
       ],
       "conditions": [

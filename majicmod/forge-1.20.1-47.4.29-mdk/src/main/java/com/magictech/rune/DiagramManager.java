@@ -43,9 +43,9 @@ public final class DiagramManager {
     public enum Result { ADDED, REMOVED, OUTSIDE, NO_SESSION }
 
     /** The guide is shown for this many ticks, then it vanishes and the points must be placed from memory. */
-    public static final int MEMORIZE_TICKS = 120;
+    public static final int MEMORIZE_TICKS = 320;
     /** An unplaced drawing is dropped after this many ticks (10 minutes). */
-    private static final long MAX_TICKS = 12000;
+    private static final long MAX_TICKS = 22000;
     /** Players farther than this from the drawing do not see it, and an unplaced drawing is dropped. */
     private static final double REACH = 64.0;
     /** Spacing of the particles along a line, in blocks. */

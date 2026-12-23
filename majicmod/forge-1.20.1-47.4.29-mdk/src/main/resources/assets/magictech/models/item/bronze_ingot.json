@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "magictech:item/electrum_ingot"
+    "layer0": "magictech:item/bronze_ingot"
   }
 }

@@ -56,7 +56,7 @@ public final class Recipes {
 
         TABLE.put(MachineKind.ALLOY_SMELTER, List.of(
                 new Recipe(Items.IRON_INGOT, 1, Items.COAL, 1, ModRegistry.STEEL_INGOT.get(), 1),
-                new Recipe(Items.GOLD_INGOT, 1, Items.COPPER_INGOT, 1, ModRegistry.ELECTRUM_INGOT.get(), 1)));
+                new Recipe(Items.GOLD_INGOT, 1, Items.COPPER_INGOT, 1, ModRegistry.BRONZE_INGOT.get(), 1)));
 
         TABLE.put(MachineKind.MIXER, List.of(
                 new Recipe(Items.SUGAR, 1, Items.EGG, 1, Items.CAKE, 1),

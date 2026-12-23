@@ -439,9 +439,9 @@ public final class MtmCommands {
         for (var machine : ModRegistry.MACHINE_ITEMS.values()) give(p, new ItemStack(machine.get()));
         for (var wire : ModRegistry.WIRE_ITEMS.values()) give(p, new ItemStack(wire.get(), 64));
         give(p, new ItemStack(ModRegistry.STEEL_INGOT.get(), 16));
-        give(p, new ItemStack(ModRegistry.ELECTRUM_INGOT.get(), 16));
+        give(p, new ItemStack(ModRegistry.BRONZE_INGOT.get(), 16));
         ctx.getSource().sendSuccess(() -> Component.literal("Gave a Rune Book holding all 5 scrolls, 2 Sand Bags, 3 Charged Mana Accumulators, 4 Essence Orbs, "
-                + "one of each tech machine, 64 of each wire and 16 steel and electrum ingots."), false);
+                + "one of each tech machine, 64 of each wire and 16 steel and bronze ingots."), false);
         return 1;
     }
 

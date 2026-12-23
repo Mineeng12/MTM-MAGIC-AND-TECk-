@@ -1,19 +1,19 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "wire": "magictech:block/electrum_wire",
-    "particle": "magictech:block/electrum_wire"
+    "wire": "magictech:block/bronze_wire",
+    "particle": "magictech:block/bronze_wire"
   },
   "elements": [
     {
       "from": [
-        0,
         6,
+        0,
         6
       ],
       "to": [
-        6,
         10,
+        6,
         10
       ],
       "faces": {

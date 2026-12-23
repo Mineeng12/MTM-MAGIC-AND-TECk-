@@ -2,7 +2,7 @@
   "multipart": [
     {
       "apply": {
-        "model": "magictech:block/electrum_wire_center"
+        "model": "magictech:block/bronze_wire_center"
       }
     },
     {
@@ -10,7 +10,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "magictech:block/electrum_wire_arm_north"
+        "model": "magictech:block/bronze_wire_arm_north"
       }
     },
     {
@@ -18,7 +18,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "magictech:block/electrum_wire_arm_south"
+        "model": "magictech:block/bronze_wire_arm_south"
       }
     },
     {
@@ -26,7 +26,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "magictech:block/electrum_wire_arm_west"
+        "model": "magictech:block/bronze_wire_arm_west"
       }
     },
     {
@@ -34,7 +34,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "magictech:block/electrum_wire_arm_east"
+        "model": "magictech:block/bronze_wire_arm_east"
       }
     },
     {
@@ -42,7 +42,7 @@
         "up": "true"
       },
       "apply": {
-        "model": "magictech:block/electrum_wire_arm_up"
+        "model": "magictech:block/bronze_wire_arm_up"
       }
     },
     {
@@ -50,7 +50,7 @@
         "down": "true"
       },
       "apply": {
-        "model": "magictech:block/electrum_wire_arm_down"
+        "model": "magictech:block/bronze_wire_arm_down"
       }
     }
   ]

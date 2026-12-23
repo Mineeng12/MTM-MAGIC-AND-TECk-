@@ -102,8 +102,8 @@ dependencies {
 | **Essence items (31)** | One item per essence, each with its own texture and name (Time Essence, Space Essence, Fire Essence and so on). Right-click to absorb it; the item is used up and the essence is yours. Special essences add a lightning strike. You can absorb at most 4 different essences: a fifth is refused and the item stays in your hand. You can carry at most 4 essences at once (essence items and Essence Orbs together). |
 | **Essence Orb** | Right-click to absorb a random essence from the area around you (same limit of 4). Also fuels the Essence Reactor. |
 | **Tech machines (10)** | Place them, then right-click to open the machine's screen. Put items in the input slots, watch the energy bar and status, and take the output from the slot on the right. See **Tech machines and power**. |
-| **Copper, Steel and Electrum Wire** | Place them to link generators and machines. |
-| **Steel and Electrum Ingot** | Output of the Alloy Smelter. |
+| **Copper, Steel and Bronze Wire** | Place them to link generators and machines. |
+| **Steel and Bronze Ingot** | Output of the Alloy Smelter. |
 
 Right-click a placed Mana Accumulator to read its mana and which diagram it found.
 
@@ -111,7 +111,7 @@ Right-click a placed Mana Accumulator to read its mana and which diagram it foun
 
 | Command | What it does |
 |---|---|
-| `/mtm kit` | Gives you everything above, plus one of every tech machine, 64 of each wire and 16 steel and electrum ingots. |
+| `/mtm kit` | Gives you everything above, plus one of every tech machine, 64 of each wire and 16 steel and bronze ingots. |
 | `/mtm rank set <targets> <rank>` | Sets rank on players or monsters. Ranks: `inferer` (monsters), `iron`, `bronze`, `silver`, `gold`, `diamond`, `transcendent`. |
 | `/mtm spawn <rank> <entity> [count]` | Spawns ranked monsters in front of you, e.g. `/mtm spawn diamond minecraft:zombie 3`. |
 | `/mtm disguise <targets> <rank\|hidden\|off> [minutes]` | Changes the aura you show. |
@@ -147,7 +147,7 @@ The design docs leave technology open, so everything in this section is invented
 | Macerator | Processor | GregTech | Cobblestone to gravel, gravel to sand, raw iron or gold to 3 nuggets, bone to 3 bone meal. 12 E per tick. |
 | Electric Smelter | Processor | GregTech | Smelts anything vanilla can smelt. 8 E per tick. |
 | Compressor | Processor | Mekanism | 9 iron, gold, copper, diamond, emerald, coal, redstone or lapis into one block. 10 E per tick. |
-| Alloy Smelter | Processor | GregTech | Iron + coal makes Steel Ingot. Gold + copper makes Electrum Ingot. 16 E per tick. |
+| Alloy Smelter | Processor | GregTech | Iron + coal makes Steel Ingot. Gold + copper makes Bronze Ingot. 16 E per tick. |
 | Mixer | Processor | Create | Sugar + egg makes cake. Blaze powder + gunpowder makes 3 fire charges. 12 E per tick. |
 | Incinerator | Incinerator | Create | Burns one item from its slot every 10 ticks, 10 E per item. |
 
@@ -155,7 +155,7 @@ The design docs leave technology open, so everything in this section is invented
 |---|---|---|
 | Copper Wire | 32 E per tick | Copper |
 | Steel Wire | 128 E per tick | Grey steel |
-| Electrum Wire | 512 E per tick | Pale gold |
+| Bronze Wire | 512 E per tick | Pale gold |
 
 ## Trailer shot list
 
@@ -169,7 +169,7 @@ Before filming: `/time set midnight` (zombies and skeletons burn in daylight), `
 6. **Disguise.** Draw the `disguise` diagram, place the accumulator, stand in the circle and throw a **gold ingot** in. Then `/mtm spawn gold minecraft:skeleton 5` and `/mtm spawn silver minecraft:zombie 5`: they lose interest. Finish with `/mtm spawn diamond minecraft:zombie`: it sees through the disguise. Other ingots: iron, copper (Bronze), quartz (Silver), diamond, nether star (Transcendent), ink sac (hide the aura).
 7. **Invisible trap.** Draw the `trap` diagram and place the accumulator. The block and its lines vanish. Spawn a zombie, run it across the circle, and it blows up. The person who placed the trap never sets it off.
 8. **Anomaly finale.** Draw the `anomaly` diagram, place the accumulator, then throw **rotten flesh** (zombie), **bone** (skeleton), **gunpowder** (creeper), **spider eye**, **ender pearl** or **blaze rod** into the circle. After a 5 second countdown with lightning, a Diamond-rank monster tears through, bigger than normal.
-9. **Power.** Place an Essence Reactor (`/mtm kit` has the orbs) and four Macerators next to a run of Copper Wire. Right-click the reactor, put an essence in its slot, then right-click each Macerator and put cobblestone in its input. The reactor can only push 32 E per tick through copper, so some Macerators sit idle. Break the copper, lay Electrum Wire along the same path, and all four run at full speed. Open a Macerator to watch its energy bar and progress arrow.
+9. **Power.** Place an Essence Reactor (`/mtm kit` has the orbs) and four Macerators next to a run of Copper Wire. Right-click the reactor, put an essence in its slot, then right-click each Macerator and put cobblestone in its input. The reactor can only push 32 E per tick through copper, so some Macerators sit idle. Break the copper, lay Bronze Wire along the same path, and all four run at full speed. Open a Macerator to watch its energy bar and progress arrow.
 
 ---
 
