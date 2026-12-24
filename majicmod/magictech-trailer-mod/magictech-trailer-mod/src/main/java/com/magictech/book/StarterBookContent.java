@@ -41,17 +41,17 @@ public final class StarterBookContent {
 
             new Section("The Rune Book", List.of(
                     "The Rune Book holds up to five diagram scrolls. To file a scroll, hold it in your other hand and right-click the book. To take the selected scroll out, right-click the book in the air with an empty other hand.",
-                    "Sneak and right-click the book to select the next scroll. Right-click the ground to project the selected diagram as a hologram of particle lines.")),
+                    "Sneak and right-click the book to select the next scroll. Right-click the ground to project the selected scroll: its temple of rune spots appears as a hologram.")),
 
-            new Section("Drawing a diagram", List.of(
-                    "Draw with the Sand Bag. Right-click the top of a block to place a point. Points join in order with pale lines, and nothing is left in the world. Right-click a point again to remove it.",
-                    "The projected lines show for 6 seconds, then vanish. Trace the shape from memory. Cyan sparkles mean a point is on the shape, red puffs mean it is off. You need 80% or more to pass, and each stray point inside the square costs points.",
-                    "Place the Mana Accumulator on the magenta cell. It collects mana slowly. Right-click it to read its mana and which diagram it found. A recognised drawing makes the shape glow and a shockwave roll out.")),
+            new Section("Placing runes", List.of(
+                    "Each scroll is a temple of rune spots. For 6 seconds the runes show in their colours on their spots, then they vanish. Place them from memory.",
+                    "Hold a rune in your other hand and right-click a rune spot with the Sand Bag to place it. A cyan sparkle means it is on the right spot; a red puff means it is not. Right-click a placed spot with an empty other hand to take the rune off. Sneak and right-click the Sand Bag to see your score.",
+                    "Place a Mana Accumulator on each magenta spot. It collects mana slowly. You need 80% or more to recognise the drawing. Right-click an accumulator to read its mana. A recognised drawing makes its runes glow and a shockwave roll out.")),
 
             new Section("The five diagrams", List.of(
-                    "Trap (3x3): once the accumulator is placed, the lines vanish. Anyone except the player who placed it sets it off by walking across. A zombie works well for this.",
-                    "Launch Circle (3x3) and Healing Ring (6x6): their effects are placeholders in this build.",
-                    "Disguise Circle (6x6): stand in the circle and throw a gold ingot in. Monsters that are not above the rank it shows lose interest in you.",
+                    "Trap Diagram (3x3): an explosion rune and an invisibility rune. Once the accumulator is placed it hides. Anyone except the player who placed it sets it off by walking across. A zombie works well for this.",
+                    "Launch Circle (3x3) and Healing Ring (7x7): their effects are placeholders in this build.",
+                    "Disguise Circle (7x7): a light rune and a mind rune. Stand in the circle and throw a gold ingot in. Monsters that are not above the rank it shows lose interest in you.",
                     "Anomaly Circle (10x10): throw rotten flesh, a bone, gunpowder, a spider eye, an ender pearl or a blaze rod in. After a 5 second countdown with lightning, a Diamond-rank monster tears through.")),
 
             new Section("Tech and power", List.of(
@@ -62,7 +62,7 @@ public final class StarterBookContent {
             new Section("Commands", List.of(
                     "/mtm kit gives you the trailer kit. /mtm status shows your rank, disguise, essences and the world settings.",
                     "/mtm spawn <rank> <entity> [count] spawns ranked monsters in front of you. /mtm essence spawn [count] [radius] drops essence items around you.",
-                    "/mtm diagram draw <name> draws a diagram where you look, so you can watch it. /mtm runes check runs the rune self-check.",
+                    "/mtm diagram draw <name> draws a diagram where you look, so you can watch it. /mtm runes give <rune> gives rune items. /mtm runes check runs the rune self-checks.",
                     "/mtm book give <players> gives this book again. /mtm book reset <players> lets them get it on their next join. Type /mtm and press Tab for suggestions.")),
 
             new Section("Good to know", List.of(

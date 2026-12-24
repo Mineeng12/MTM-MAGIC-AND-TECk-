@@ -13,6 +13,9 @@ import com.magictech.rank.RankData;
 import com.magictech.rank.RankLogic;
 import com.magictech.rune.Diagram;
 import com.magictech.rune.DiagramManager;
+import com.magictech.rune.Runes;
+import com.magictech.rune.logic.RuneDef;
+import com.magictech.rune.ScrollCheck;
 import com.magictech.rune.logic.RuneSelfCheck;
 import com.magictech.world.WorldProps;
 import com.mojang.brigadier.CommandDispatcher;
@@ -81,6 +84,8 @@ public final class MtmCommands {
             SharedSuggestionProvider.suggest(lower(Arrays.stream(Essence.values()).map(Enum::name)), b);
     private static final SuggestionProvider<CommandSourceStack> DIAGRAMS = (c, b) ->
             SharedSuggestionProvider.suggest(Diagram.ALL.stream().map(d -> d.id), b);
+    private static final SuggestionProvider<CommandSourceStack> RUNE_IDS = (c, b) ->
+            SharedSuggestionProvider.suggest(Stream.concat(ModRegistry.RUNES.keySet().stream(), Stream.of("all")), b);
     private static final SuggestionProvider<CommandSourceStack> ENTITIES = (c, b) ->
             SharedSuggestionProvider.suggestResource(BuiltInRegistries.ENTITY_TYPE.keySet(), b);
 
@@ -155,7 +160,12 @@ public final class MtmCommands {
                         .then(Commands.literal("fill").executes(MtmCommands::manaFill)))
 
                 .then(Commands.literal("runes")
-                        .then(Commands.literal("check").executes(MtmCommands::runesCheck)))
+                        .then(Commands.literal("check").executes(MtmCommands::runesCheck))
+                        .then(Commands.literal("give")
+                                .then(Commands.argument("rune", StringArgumentType.word()).suggests(RUNE_IDS)
+                                        .executes(ctx -> runesGive(ctx, 1))
+                                        .then(Commands.argument("count", IntegerArgumentType.integer(1, 16))
+                                                .executes(ctx -> runesGive(ctx, IntegerArgumentType.getInteger(ctx, "count")))))))
 
                 .then(Commands.literal("book")
                         .then(Commands.literal("give")
@@ -175,9 +185,10 @@ public final class MtmCommands {
 
     // ------------------------------------------------------------------ runes
 
-    /** Runs the rune logic's own checks and prints every line in chat. Needs no world, so it works on any server. */
+    /** Runs the rune logic's own checks and the five scroll designs, and prints every line in chat. Needs no world. */
     private static int runesCheck(CommandContext<CommandSourceStack> ctx) {
-        List<String> lines = RuneSelfCheck.run();
+        List<String> lines = new java.util.ArrayList<>(RuneSelfCheck.run());
+        lines.addAll(ScrollCheck.run());
         boolean anyFailed = false;
         for (String line : lines) {
             if (line.startsWith("FAIL")) {
@@ -188,6 +199,28 @@ public final class MtmCommands {
             }
         }
         return anyFailed ? 0 : 1;
+    }
+
+    /** /mtm runes give <rune|all> [count]: hands runes to the player who runs it. */
+    private static int runesGive(CommandContext<CommandSourceStack> ctx, int count) throws CommandSyntaxException {
+        ServerPlayer p = ctx.getSource().getPlayerOrException();
+        String id = StringArgumentType.getString(ctx, "rune").toLowerCase(Locale.ROOT);
+        if (id.equals("all")) {
+            for (RuneDef def : Runes.REGISTRY.runes()) {
+                give(p, new ItemStack(ModRegistry.RUNES.get(def.id()).get(), count));
+            }
+            ctx.getSource().sendSuccess(() -> Component.literal("Gave " + count + " of each rune."), true);
+            return 1;
+        }
+        RuneDef def = Runes.REGISTRY.rune(id);
+        if (def == null) {
+            ctx.getSource().sendFailure(Component.literal("Unknown rune. Use: "
+                    + String.join(", ", Runes.REGISTRY.runes().stream().map(RuneDef::id).toList()) + ", or all."));
+            return 0;
+        }
+        give(p, new ItemStack(ModRegistry.RUNES.get(id).get(), count));
+        ctx.getSource().sendSuccess(() -> Component.literal("Gave " + count + " " + def.name() + "."), true);
+        return 1;
     }
 
     // ------------------------------------------------------------------ starter book

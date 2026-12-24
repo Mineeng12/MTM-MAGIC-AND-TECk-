@@ -14,7 +14,7 @@ import java.util.TreeSet;
  * order the runes were given in.
  *
  * - A fired rule uses up the runes that supplied its tags and makes its behaviour.
- * - Runes that no rule used keep their own effect.
+ * - A rune that no rule used, or any rune in an unsupported combination, keeps its own effect over the whole temple.
  * - A diagram with fewer than 2 runes, a spot outside the temple, two runes on one spot or an unknown rune is INVALID.
  *
  * No randomness, no AI, no timing: identical input always gives identical output.
@@ -97,7 +97,7 @@ public final class Interpreter {
 
         if (behaviours.isEmpty()) {
             List<Effect> own = new ArrayList<>();
-            for (Placement p : ps) own.add(ownEffect(temple, p));
+            for (Placement p : ps) own.add(wholeEffect(p));
             steps.add("no rule matched, so each rune keeps its own effect");
             return new Result(Result.Status.FALLBACK, "", List.of(), null, -1, own, steps);
         }
@@ -108,7 +108,7 @@ public final class Interpreter {
             if (used[i]) {
                 consumedSpots.add(ps.get(i).spot());
             } else {
-                leftovers.add(ownEffect(temple, ps.get(i)));
+                leftovers.add(wholeEffect(ps.get(i)));
             }
         }
         int anchor = consumedSpots.isEmpty() ? -1 : consumedSpots.get(0);
@@ -127,9 +127,10 @@ public final class Interpreter {
                 List.of(def.id() + " used on its own"));
     }
 
-    private Effect ownEffect(Temple temple, Placement p) {
+    /** A rune that keeps its own effect in an unsupported combination works over the whole temple. */
+    private Effect wholeEffect(Placement p) {
         RuneDef def = registry.rune(p.runeId());
-        return new Effect(def.id(), def.ownEffect(), scopeOf(temple, List.of(p.spot())), p.spot());
+        return new Effect(def.id(), def.ownEffect(), Effect.Scope.WHOLE, p.spot());
     }
 
     /** WHOLE when the centre spot is involved, otherwise LOCAL. This is how the position of a rune changes its effect. */

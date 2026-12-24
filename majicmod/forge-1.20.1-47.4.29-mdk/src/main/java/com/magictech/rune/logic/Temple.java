@@ -2,7 +2,8 @@ package com.magictech.rune.logic;
 
 /**
  * The rune spots of one temple. Spot 0 is always the single centre spot. Spots 1 and up sit on a ring at equal
- * angles, counted counter-clockwise from due east. Columns run west to east and rows run north to south, both from 0.
+ * angles. Spot 1 is due east of the centre, and the spots after it follow clockwise on a north-up map (east, then
+ * south, west and north). Columns run west to east and rows run north to south, both from 0.
  *
  * Pure Java on purpose: nothing here touches Minecraft, so the rune logic can be checked outside the game.
  */
@@ -11,6 +12,11 @@ public final class Temple {
     public enum Size {
         /** 3x3 temple: the centre plus 4 on the ring, 5 spots in all. The ring is exact: one block out, every 90 degrees. */
         SMALL(3, 4, 1, 1, 1.0, 1.0, 1.0, 0.0),
+        /**
+         * 7x7 temple: the centre block (3,3) plus 8 on the ring, 9 spots in all. The ring is centred on the middle block
+         * with radius 2.9, so every ring spot is 2.8 to 3.0 blocks from the centre and every neighbour is 2.24 blocks away.
+         */
+        MEDIUM(7, 8, 3, 3, 3.0, 3.0, 2.9, 0.0),
         /**
          * 10x10 temple: the centre plus 14 on the ring, 15 spots in all. An even square has no middle block, so the
          * centre is block (4,4) and the ring is centred on (4.5, 4.5). The radius and starting angle were chosen by a
@@ -81,5 +87,21 @@ public final class Temple {
 
     public boolean isCentre(int spot) {
         return spot == 0;
+    }
+
+    public int centreColumn() {
+        return size.centreCol;
+    }
+
+    public int centreRow() {
+        return size.centreRow;
+    }
+
+    /** The spot at this column and row, or -1 if that block of the square is not a spot. */
+    public int spotAt(int col, int row) {
+        for (int s = 0; s < spots.length; s++) {
+            if (spots[s][0] == col && spots[s][1] == row) return s;
+        }
+        return -1;
     }
 }

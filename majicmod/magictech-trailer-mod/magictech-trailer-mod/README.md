@@ -17,13 +17,13 @@ A small slice of your mod, built only so you can film a trailer. It is **not** t
 | World Potential and World Magic Level | Rolled once from the world seed and saved. `/mtm world` shows them. Magic Level makes Mana Accumulators fill faster. |
 | 30 essences, weighted by environment | Essence Orb: right-click to awaken one. Method C, medium influence, any essence can appear anywhere. Special essences add a lightning strike. |
 | Rank disguise (rune route) | The Disguise Circle changes the aura you show. Mobs not above the shown rank are fooled and drop their target. Higher-ranked mobs see through it. |
-| Rune system | A Rune Book holding five diagram scrolls. Drawing is a Trace-Walking style minigame: memorize the shape drawn in particle lines, then trace it from memory with the Sand Bag. Each point joins the last one with a line, and no blocks are placed. Mana Accumulator placed inside the diagram. |
+| Rune system | A Rune Book holding five diagram scrolls. Drawing is a Trace-Walking style minigame: memorize the runes shown in colour on a 3x3, 7x7 or 10x10 temple, then place them from memory with the Sand Bag. Each scroll's runes make its effect. Mana Accumulators on the marked spots power it. No blocks are placed for the runes. |
 | Tech machines and wires (invented, placeholders) | Ten machines (generators, an energy cube, processors, an incinerator) and three wire tiers. Wires carry power from generators to machines. Looks borrowed from GregTech, Mekanism, AE2 and Create. |
 
 ## What is NOT in it (on purpose)
 
 - **Technology beyond the trailer.** Your docs define no tech tiers, machines, energy units or recipes, so the tech in this build is invented to look good on camera (see **Tech machines and power** below). The machine recipes are a hand-written table in `tech/Recipes.java`, and JEI shows them (see **JEI** below). Get the machines from the creative tab or `/mtm kit`.
-- **Individual 1x2 runes and rune combining.** Only whole diagrams are in. The invisible-explosive-trap example is covered by the Trap Diagram instead.
+- **Free rune combining.** Runes can be placed on a temple, but only the five scroll arrangements are recognised. The invisible-explosive trap is the Trap Diagram.
 - Monster growth over time, party difficulty, mob memory of disguises, near-death breakthroughs, config options.
 
 ---
@@ -96,10 +96,11 @@ dependencies {
 |---|---|
 | **Rune Book** | Holds up to five scrolls. Right-click the ground to project the selected scroll. **Sneak + right-click:** select the next scroll. **Hold a scroll in your other hand and right-click the book** to file it. Right-click the book in the air with an empty other hand to take the selected scroll out. |
 | **Starter Book** | Given once, the first time you join a world. Right-click it to read the guide: ranks, essences, drawing diagrams, the tech and the commands. Esc closes it. |
-| **Diagram Scrolls (5)** | Trap (3x3), Launch Circle (3x3), Disguise Circle (6x6), Healing Ring (6x6), Anomaly Circle (10x10). |
-| **Sand Bag** | Right-click the top of a block to place a point of the drawing. Points join with particle lines, and nothing is left in the world. Right-click a placed point again to remove it. |
-| **Mana Accumulator** | Place it on the **magenta** cell. It collects mana slowly. |
+| **Diagram Scrolls (5)** | Trap Diagram (3x3), Launch Circle (3x3), Disguise Circle (7x7), Healing Ring (7x7), Anomaly Circle (10x10). Each one is a temple of rune spots. |
+| **Sand Bag** | Hold a rune in your other hand and right-click the top of a block on a rune spot to place it. Right-click a placed spot with an empty other hand to take the rune off. Sneak + right-click shows the score. Nothing is used up and nothing is left in the world. |
+| **Mana Accumulator** | Place it on a **magenta** spot. It collects mana slowly. The Anomaly Circle needs two. |
 | **Charged Mana Accumulator** | Same thing, full of mana (creative tab or `/mtm kit`). Use this for filming. |
+| **Rune items (10)** | One for each rune: Explosion, Invisibility, Jump, Speed, Mind, Light, Life, Plant, Chaos and Lightning. Hold one in your other hand and use the Sand Bag on a rune spot. Stacks to 16. Get them with `/mtm runes give`. |
 | **Essence items (31)** | One item per essence, each with its own texture and name (Time Essence, Space Essence, Fire Essence and so on). Right-click to absorb it; the item is used up and the essence is yours. Special essences add a lightning strike. You can absorb at most 4 different essences: a fifth is refused and the item stays in your hand. You can carry at most 4 essences at once (essence items and Essence Orbs together). |
 | **Essence Orb** | Right-click to absorb a random essence from the area around you (same limit of 4). Also fuels the Essence Reactor. |
 | **Tech machines (10)** | Place them, then right-click to open the machine's screen. Put items in the input slots, watch the energy bar and status, and take the output from the slot on the right. See **Tech machines and power**. |
@@ -119,11 +120,12 @@ Right-click a placed Mana Accumulator to read its mana and which diagram it foun
 | `/mtm essence give <players> <essence>` | Awakens a chosen essence (all 31 in the Tab list), ignoring the absorb limit. Also `roll` and `clear`. |
 | `/mtm essence spawn [count] [radius]` | Drops essence items (Time, Space and so on) on the ground around you: `count` 1 to 64 (default 1), within `radius` 1 to 24 blocks (default 6). Each one is rolled where it lands. You can only pick up four at a time. The chat lists the tally. |
 | `/mtm world`, `/mtm world potential 1-6`, `/mtm world magic 1-5` | Shows or overrides the world properties. |
-| `/mtm diagram draw <trap\|launch\|disguise\|healing\|anomaly>` | Draws a whole diagram where you look, one point after another (great for time-lapse). Place the accumulator on the middle cell it tells you. |
+| `/mtm diagram draw <trap\|launch\|disguise\|healing\|anomaly>` | Draws a whole diagram where you look: every rune on its spot at once (great for time-lapse). Place the accumulators on the magenta spots. |
 | `/mtm diagram project <id>`, `/mtm diagram clear` | Hologram without the book, and remove it. |
 | `/mtm mana fill` | Fills every Mana Accumulator within 12 blocks. |
 | `/mtm status` | Your rank, disguise, essences and the world properties. |
-| `/mtm runes check` | Runs the rune logic's self-check and prints each check as PASS or FAIL. Needs no world, so you can run it in any world. |
+| `/mtm runes check` | Runs the rune logic's self-check and the five scroll checks, and prints each check as PASS or FAIL. Needs no world, so you can run it in any world. |
+| `/mtm runes give <rune\|all> [count]` | Gives rune items: 1 to 16 of one rune, or `all` for one of each. |
 | `/mtm book give <players>` | Gives the Starter Book again. |
 | `/mtm book reset <players>` | Players get a Starter Book on their next join (the first-join gift is once per player). |
 | `/mtm book check` | Checks the Starter Book's text and its page-splitting self-test. Prints PASS or FAIL for each. |
@@ -168,11 +170,11 @@ Before filming: `/time set midnight` (zombies and skeletons burn in daylight), `
 1. **Rank ladder.** `/mtm rank set @s iron`, then bronze, silver, gold, diamond, transcendent one after another. Each one plays the breakthrough shockwave.
 2. **Size comparison.** `/mtm spawn iron minecraft:zombie` and `/mtm spawn diamond minecraft:zombie`. The Diamond one is drawn much bigger and has a cyan aura. Add `/mtm spawn transcendent minecraft:zombie` for the rainbow one.
 3. **Essence reveal.** Use an Essence Orb, or `/mtm essence give @s fate` for a Special one with a lightning strike. For a quick batch, `/mtm essence spawn 5 8` drops five essence items around you; hover one to read its name, then right-click it. You can only carry four at once.
-4. **Rune drawing.** Hold the Rune Book and right-click the ground to project the selected scroll. Memorize the cyan particle lines for 6 seconds; then they vanish. Trace the shape from memory with the Sand Bag: each right-click places a point, and a pale line joins it to the one before. A cyan sparkle means the point is on the shape; a red puff means it is off. Right-click a point again to undo it. Then `/mtm diagram draw anomaly` for the fast version.
-5. **Accumulator.** Place a Charged Mana Accumulator on the magenta cell. The shape glows with particle lines and a shockwave rolls out: the diagram was recognised. If the drawing scores under 80%, the chat says how close it was.
-6. **Disguise.** Draw the `disguise` diagram, place the accumulator, stand in the circle and throw a **gold ingot** in. Then `/mtm spawn gold minecraft:skeleton 5` and `/mtm spawn silver minecraft:zombie 5`: they lose interest. Finish with `/mtm spawn diamond minecraft:zombie`: it sees through the disguise. Other ingots: iron, copper (Bronze), quartz (Silver), diamond, nether star (Transcendent), ink sac (hide the aura).
-7. **Invisible trap.** Draw the `trap` diagram and place the accumulator. The block and its lines vanish. Spawn a zombie, run it across the circle, and it blows up. The person who placed the trap never sets it off.
-8. **Anomaly finale.** Draw the `anomaly` diagram, place the accumulator, then throw **rotten flesh** (zombie), **bone** (skeleton), **gunpowder** (creeper), **spider eye**, **ender pearl** or **blaze rod** into the circle. After a 5 second countdown with lightning, a Diamond-rank monster tears through, bigger than normal.
+4. **Rune drawing.** Hold the Rune Book and right-click the ground to project the selected scroll. For 6 seconds the runes show in their colours on their spots; then they vanish. Get the runes with `/mtm runes give <rune>` (or `all`), hold one in your other hand, and right-click a rune spot with the Sand Bag to place it. A cyan sparkle means it is on the right spot; a red puff means it is not. Right-click a placed spot with an empty other hand to take the rune off. For the fast version, `/mtm diagram draw anomaly` places every rune at once.
+5. **Accumulator.** Place a Charged Mana Accumulator on the magenta centre spot. If the runes score 80% or more, the chat says the diagram was recognised, the runes glow, and a shockwave rolls out. If the score is under 80%, the chat says how close it was.
+6. **Disguise.** Draw the `disguise` diagram (7x7), place the accumulator on the centre, stand in the circle and throw a **gold ingot** in. Then `/mtm spawn gold minecraft:skeleton 5` and `/mtm spawn silver minecraft:zombie 5`: they lose interest. Finish with `/mtm spawn diamond minecraft:zombie`: it sees through the disguise. Other ingots: iron, copper (Bronze), quartz (Silver), diamond, nether star (Transcendent), ink sac (hide the aura).
+7. **Invisible trap.** Draw the `trap` diagram and place the accumulator. The accumulator block vanishes and its runes stop showing. Spawn a zombie, run it across the circle, and it blows up. The person who placed the trap never sets it off.
+8. **Anomaly finale.** Draw the `anomaly` diagram (10x10, a rune in the centre), place a Charged Mana Accumulator on each of the two magenta spots on the outer ring, then throw **rotten flesh** (zombie), **bone** (skeleton), **gunpowder** (creeper), **spider eye**, **ender pearl** or **blaze rod** into the circle. After a 5 second countdown with lightning, a Diamond-rank monster tears through, bigger than normal.
 9. **Power.** Place an Essence Reactor (`/mtm kit` has the orbs) and four Macerators next to a run of Copper Wire. Right-click the reactor, put an essence in its slot, then right-click each Macerator and put cobblestone in its input. The reactor can only push 32 E per tick through copper, so some Macerators sit idle. Break the copper, lay Bronze Wire along the same path, and all four run at full speed. Open a Macerator to watch its energy bar and progress arrow.
 
 ---
@@ -185,15 +187,16 @@ Treat all of these as placeholders you can change:
 - The species table (Zombie Iron, Creeper Bronze, Enderman Silver, Blaze Gold, Warden Diamond, and so on), "species limit = base rank + 1", the health and damage multipliers, and the size curve.
 - World Potential 1 to 6 (mapped to the highest normal monster rank), World Magic Level 1 to 5, their weights, and 2 mana per second per Magic Level.
 - Essence scan radius (6 blocks), affinity points, and the diminishing returns. The weights are your **unapproved** rarity proposal, kept exactly as written, including Growth in Mythic.
-- The five diagrams (your docs leave the catalog open): their shapes, mana costs (Trap 200, Launch 150, Disguise 300, Healing 250, Anomaly 800; accumulator holds 1000), the Launch and Healing effects, the ingots, the 5 minute disguise, and the 5 second anomaly. The Anomaly Circle is a trailer prop based on "magical anomalies can spawn higher-rank monsters"; your docs do not define it as a rune effect.
-- **Drawing (a Trace-Walking style minigame).** Borrowed from Koopa Trace-Walking in Super Mario Odyssey (memorize a shape, then walk it from memory, then get a score). Here: a 6 second memorize window, cyan and red particle feedback, an 80% pass mark, a penalty for stray points inside the square, and the recognition check when the accumulator is placed. The drawing lives in the server's memory, not in the world. Build on **flat ground**.
+- The five scrolls (your docs leave the catalog open): their temple sizes (3x3 for Trap and Launch, 7x7 for Disguise and Healing, 10x10 for Anomaly), which two runes each one uses, mana costs (Trap 200, Launch 150, Disguise 300, Healing 250, Anomaly 800; accumulator holds 1000), the Launch and Healing effects, the ingots, the 5 minute disguise, and the 5 second anomaly. The Anomaly Circle is a trailer prop based on "magical anomalies can spawn higher-rank monsters"; your docs do not define it as a rune effect.
+- **Drawing (a Trace-Walking style minigame).** Borrowed from Koopa Trace-Walking in Super Mario Odyssey (memorize a shape, then walk it from memory, then get a score). Here: a 6 second memorize window (the runes shown in colour), cyan and red feedback as each rune is placed, and an 80% pass mark. Each scroll has two runes, so 80% means both on the right spots and nothing extra. The recognition check runs when the accumulator is placed. The runes live in the server's memory, not in the world. Build on **flat ground**.
 - **Tech (all of it).** Energy units (E and E per tick), the list of machines and their roles, the looks, every recipe, the wire rates (32, 128 and 512), the buffer sizes, the 400-tick Essence Reactor burn, the Combustion Dynamo's 20 E per tick, the Solar Array's 8 E per tick, and the Incinerator's 10 E per item. The screen layout, colors and status text are placeholders too. Your docs define none of these.
 
 ## Troubleshooting
 
 - **Build prints `warning:` or `Note: ... deprecated`:** harmless. Only `error:` stops it.
 - **`/mtm` says unknown command:** cheats are off, or the mod did not load. Check the Mods list.
-- **The accumulator says the drawing is not recognised:** it needs 80% or more. Each stray point inside the square costs points, so right-click that point with the Sand Bag to undo it, and add the missing points. Build on flat ground.
+- **The accumulator says the drawing is not recognised:** it needs 80% or more. Every rune must be on its spot, and a wrong rune or an extra rune costs points. Right-click the wrong spot with an empty other hand to take the rune off, then place the right one. Build on flat ground.
+- **The Anomaly Circle says it needs 2 accumulators:** place one on each magenta spot on the outer ring. The first one recognises the drawing, and the second joins it.
 - **My drawing vanished:** drawings are not saved. A server restart clears them, and an unplaced drawing is dropped if you walk more than 64 blocks away. Project the scroll and draw it again.
 - **Trap does nothing:** you placed it, and the owner is immune. Use a zombie.
 - **Aura particles too busy in first person:** use F5, or `/mtm disguise @s hidden` for a clean shot.

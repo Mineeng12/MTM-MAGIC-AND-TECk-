@@ -4,12 +4,15 @@ import com.magictech.block.ManaAccumulatorBlock;
 import com.magictech.block.ManaAccumulatorBlockEntity;
 import com.magictech.item.EssenceOrbItem;
 import com.magictech.item.RuneBookItem;
+import com.magictech.item.RuneItem;
 import com.magictech.item.SandBagItem;
 import com.magictech.item.StarterBookItem;
 import com.magictech.item.ScrollItem;
 import com.magictech.item.EssenceItem;
 import com.magictech.essence.Essence;
 import com.magictech.rune.Diagram;
+import com.magictech.rune.Runes;
+import com.magictech.rune.logic.RuneDef;
 import java.util.LinkedHashMap;
 import com.magictech.power.WireBlock;
 import com.magictech.power.WireTier;
@@ -84,6 +87,16 @@ public final class ModRegistry {
         }
     }
 
+    // ---- runes: one item per rune in rune.Runes.REGISTRY ----
+    public static final Map<String, RegistryObject<Item>> RUNES = new LinkedHashMap<>();
+
+    static {
+        for (RuneDef def : Runes.REGISTRY.runes()) {
+            String id = def.id();
+            RUNES.put(id, ITEMS.register("rune_" + id, () -> new RuneItem(id, new Item.Properties().stacksTo(16))));
+        }
+    }
+
     // ---- one item per essence (30). Carrying is capped at 4 by EssenceCarry. ----
     public static final Map<Essence, RegistryObject<Item>> ESSENCE_ITEMS = new EnumMap<>(Essence.class);
 
@@ -140,6 +153,7 @@ public final class ModRegistry {
                         output.accept(charged);
                         output.accept(ESSENCE_ORB.get());
                         SCROLLS.values().forEach(s -> output.accept(s.get()));
+                        RUNES.values().forEach(r -> output.accept(r.get()));
                         ESSENCE_ITEMS.values().forEach(s -> output.accept(s.get()));
                         MACHINE_ITEMS.values().forEach(i -> output.accept(i.get()));
                         WIRE_ITEMS.values().forEach(i -> output.accept(i.get()));

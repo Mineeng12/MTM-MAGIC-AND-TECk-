@@ -49,26 +49,36 @@ public final class RuneSelfCheck {
     }
 
     private void checkLayouts() {
-        Temple small = Temple.of(Size.SMALL);
-        check("3x3 temple holds 5 spots", small.spotCount() == 5, "has " + small.spotCount());
-        check("3x3 centre spot is the middle block", small.column(0) == 1 && small.row(0) == 1,
-                "centre at " + small.column(0) + "," + small.row(0));
-        check("3x3 spots are distinct and inside the square", distinctInside(small, 3), "overlap or outside");
+        for (Size size : Size.values()) {
+            Temple t = Temple.of(size);
+            String label = size.width + "x" + size.width;
+            check(label + " temple holds " + size.spotCount() + " spots", t.spotCount() == size.spotCount(),
+                    "has " + t.spotCount());
+            check(label + " centre spot is block " + size.centreCol + "," + size.centreRow,
+                    t.column(0) == size.centreCol && t.row(0) == size.centreRow,
+                    "centre at " + t.column(0) + "," + t.row(0));
+            check(label + " spots are distinct and inside the square", distinctInside(t), "overlap or outside");
 
-        Temple large = Temple.of(Size.LARGE);
-        check("10x10 temple holds 15 spots", large.spotCount() == 15, "has " + large.spotCount());
-        check("10x10 centre spot is block 4,4", large.column(0) == 4 && large.row(0) == 4,
-                "centre at " + large.column(0) + "," + large.row(0));
-        check("10x10 spots are distinct and inside the square", distinctInside(large, 10), "overlap or outside");
-        double spread = ringDeviation(large);
-        check("10x10 ring spots sit on one circle", spread <= 0.75, "off the circle by " + spread);
-        double gapSpread = ringGapSpread(large);
-        check("10x10 neighbouring ring spots are evenly spaced (within 1 block)", gapSpread <= 1.0,
-                "gaps differ by " + gapSpread);
-        double nearCentre = nearestToCentre(large);
-        check("10x10 ring spots stay clear of the centre", nearCentre >= 2.0, "nearest is " + nearCentre);
-        double neighbour = nearestNeighbour(large);
-        check("10x10 spots do not overlap", neighbour >= 1.0, "closest pair is " + neighbour);
+            boolean findable = true;
+            for (int s = 0; s < t.spotCount(); s++) {
+                if (t.spotAt(t.column(s), t.row(s)) != s) findable = false;
+            }
+            check(label + " every spot can be found from its own block", findable, "a spot is not found from its block");
+            check(label + " a corner block is not a spot", t.spotAt(0, 0) == -1, "corner is spot " + t.spotAt(0, 0));
+
+            double dev = ringDeviation(t);
+            check(label + " ring spots sit on one circle", dev <= 0.75, "off the circle by " + dev);
+            double gap = ringGapSpread(t);
+            check(label + " neighbouring ring spots are evenly spaced (within 1 block)", gap <= 1.0,
+                    "gaps differ by " + gap);
+            double neighbour = nearestNeighbour(t);
+            check(label + " spots do not overlap", neighbour >= 1.0, "closest pair is " + neighbour);
+            if (size != Size.SMALL) {
+                // A 3x3 ring is one block out by design, so only the larger temples must keep the ring clear of the centre.
+                double near = nearestToCentre(t);
+                check(label + " ring spots stay clear of the centre", near >= 2.0, "nearest is " + near);
+            }
+        }
     }
 
     private void checkRules() {
@@ -93,20 +103,20 @@ public final class RuneSelfCheck {
                 "differs on a second run");
 
         Result unsupported = go(Size.SMALL, new Placement(0, "invisibility"), new Placement(1, "speed"));
-        check("invisibility + speed has no rule, so each keeps its own effect over its area",
+        check("invisibility + speed has no rule, so each keeps its own effect over the whole temple",
                 unsupported.status() == Result.Status.FALLBACK && unsupported.effects().size() == 2
                         && unsupported.effects().get(0).ownEffect().equals("conceal")
                         && unsupported.effects().get(0).scope() == Effect.Scope.WHOLE
                         && unsupported.effects().get(1).ownEffect().equals("speed")
-                        && unsupported.effects().get(1).scope() == Effect.Scope.LOCAL,
+                        && unsupported.effects().get(1).scope() == Effect.Scope.WHOLE,
                 unsupported.summary());
 
         Result mixed = go(Size.SMALL, new Placement(1, "explosion"), new Placement(0, "invisibility"),
                 new Placement(2, "speed"));
-        check("a trap plus an unused speed rune keeps speed as its own leftover effect",
+        check("a trap plus an unused speed rune keeps speed as its own leftover effect over the whole temple",
                 mixed.status() == Result.Status.COMPOSED && behavioursAre(mixed, Behaviour.TRAP)
                         && mixed.effects().size() == 1 && mixed.effects().get(0).runeId().equals("speed")
-                        && mixed.effects().get(0).spot() == 2,
+                        && mixed.effects().get(0).spot() == 2 && mixed.effects().get(0).scope() == Effect.Scope.WHOLE,
                 mixed.summary());
 
         Result launch = go(Size.SMALL, new Placement(1, "jump"), new Placement(2, "speed"));
@@ -143,6 +153,14 @@ public final class RuneSelfCheck {
         Result tooFar = go(Size.SMALL, new Placement(5, "explosion"), new Placement(0, "invisibility"));
         check("a 3x3 temple refuses spot 5", tooFar.status() == Result.Status.INVALID, tooFar.summary());
 
+        Result mediumEdge = go(Size.MEDIUM, new Placement(8, "explosion"), new Placement(0, "invisibility"));
+        check("a 7x7 temple accepts spot 8 and makes a trap",
+                mediumEdge.status() == Result.Status.COMPOSED && behavioursAre(mediumEdge, Behaviour.TRAP),
+                mediumEdge.summary());
+
+        Result mediumOver = go(Size.MEDIUM, new Placement(9, "explosion"), new Placement(0, "invisibility"));
+        check("a 7x7 temple refuses spot 9", mediumOver.status() == Result.Status.INVALID, mediumOver.summary());
+
         Result largeEdge = go(Size.LARGE, new Placement(14, "explosion"), new Placement(0, "invisibility"));
         check("a 10x10 temple accepts spot 14",
                 largeEdge.status() == Result.Status.COMPOSED && behavioursAre(largeEdge, Behaviour.TRAP),
@@ -177,7 +195,8 @@ public final class RuneSelfCheck {
                 shield.summary());
     }
 
-    private static boolean distinctInside(Temple t, int width) {
+    private static boolean distinctInside(Temple t) {
+        int width = t.size().width;
         Set<String> seen = new HashSet<>();
         for (int s = 0; s < t.spotCount(); s++) {
             int c = t.column(s);
@@ -188,25 +207,27 @@ public final class RuneSelfCheck {
         return true;
     }
 
-    /** How far the ring spots stray from the circle of radius 3.5 around (4.5, 4.5). */
+    /** How far the ring spots stray from the circle of the size's radius, around the ring centre. */
     private static double ringDeviation(Temple t) {
+        Size s = t.size();
         double lo = Double.MAX_VALUE;
         double hi = -Double.MAX_VALUE;
-        for (int s = 1; s < t.spotCount(); s++) {
-            double d = Math.hypot(t.column(s) - 4.5, t.row(s) - 4.5);
+        for (int i = 1; i < t.spotCount(); i++) {
+            double d = Math.hypot(t.column(i) - s.ringCol, t.row(i) - s.ringRow);
             lo = Math.min(lo, d);
             hi = Math.max(hi, d);
         }
-        return Math.max(3.5 - lo, hi - 3.5);
+        return Math.max(s.radius - lo, hi - s.radius);
     }
 
     /** Going round the ring, the largest gap between neighbouring spots minus the smallest. */
     private static double ringGapSpread(Temple t) {
+        Size s = t.size();
         List<int[]> ring = new ArrayList<>();
-        for (int s = 1; s < t.spotCount(); s++) {
-            ring.add(new int[]{t.column(s), t.row(s)});
+        for (int i = 1; i < t.spotCount(); i++) {
+            ring.add(new int[]{t.column(i), t.row(i)});
         }
-        ring.sort(Comparator.comparingDouble((int[] p) -> Math.atan2(p[1] - 4.5, p[0] - 4.5)));
+        ring.sort(Comparator.comparingDouble((int[] p) -> Math.atan2(p[1] - s.ringRow, p[0] - s.ringCol)));
         double lo = Double.MAX_VALUE;
         double hi = -Double.MAX_VALUE;
         for (int i = 0; i < ring.size(); i++) {

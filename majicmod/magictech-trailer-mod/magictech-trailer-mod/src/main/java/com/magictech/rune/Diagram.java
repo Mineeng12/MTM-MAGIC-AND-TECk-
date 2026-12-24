@@ -1,119 +1,74 @@
 package com.magictech.rune;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
+import com.magictech.rune.logic.Behaviour;
+import com.magictech.rune.logic.Placement;
+import com.magictech.rune.logic.Temple;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Comparator;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 /**
- * The five diagrams, one per scroll. Sizes follow the design doc (small 3x3, medium 6x6, large 10x10).
- * The doc leaves the catalog open, so the two extra diagrams (Launch, Healing) and all effects are TRAILER PLACEHOLDERS.
+ * The five scrolls. Each scroll is one temple: the rune spots a player must draw, the spots that take a Mana
+ * Accumulator, the mana the circle costs and the behaviour its runes make together.
  *
- * Layout letters:  S = a pattern point,  A = the cell where the Mana Accumulator goes,  . = empty.
- * Rows run north to south, columns west to east. Build on FLAT ground.
+ * Every scroll uses the centre spot, either for a Mana Accumulator or for a rune. The Anomaly Circle takes two
+ * accumulators on the outer ring instead, because it costs more mana.
  *
- * Drawing is a Trace-Walking style minigame: the pattern is shown as particle lines for a few seconds, then it
- * vanishes and the player places points from memory with a Sand Bag. Nothing is placed in the world. The points
- * live in a {@link DiagramManager} session. {@link #score} grades them and {@link #PASS_PERCENT} is the bar.
+ * Pure Java: no Minecraft imports, so the designs are checked by {@link ScrollCheck} outside the game.
+ * Mana costs and effects are TRAILER PLACEHOLDERS.
  */
 public final class Diagram {
-    public enum Kind { TRAP, LAUNCH, DISGUISE, HEALING, ANOMALY }
-
-    /** Score needed to recognise a diagram (Trace-Walking's first Power Moon needs 80 points too). */
+    /** Score needed to recognise a drawing. */
     public static final int PASS_PERCENT = 80;
 
-    public static final Diagram TRAP = new Diagram("trap", "Trap Diagram (small 3x3)", Kind.TRAP, 200, new String[]{
-            "SSS",
-            "SAS",
-            "SSS"});
+    public final String id;
+    public final String name;
+    public final int manaCost;
+    public final Temple.Size size;
+    public final Temple temple;
+    /** The rune each spot must hold, by spot number. */
+    public final Map<Integer, String> runes;
+    /** The spots that hold a Mana Accumulator instead of a rune, in spot order. */
+    public final List<Integer> accumulators;
+    /** The behaviour the runes make when they are drawn correctly. */
+    public final Behaviour behaviour;
 
-    public static final Diagram LAUNCH = new Diagram("launch", "Launch Circle (small 3x3)", Kind.LAUNCH, 150, new String[]{
-            ".S.",
-            "SAS",
-            ".S."});
+    private Diagram(String id, String name, int manaCost, Temple.Size size, Map<Integer, String> runes,
+                    List<Integer> accumulators, Behaviour behaviour) {
+        this.id = id;
+        this.name = name;
+        this.manaCost = manaCost;
+        this.size = size;
+        this.temple = Temple.of(size);
+        this.runes = Collections.unmodifiableMap(new TreeMap<>(runes));
+        this.accumulators = List.copyOf(accumulators);
+        this.behaviour = behaviour;
+    }
 
-    public static final Diagram DISGUISE = new Diagram("disguise", "Disguise Circle (medium 6x6)", Kind.DISGUISE, 300, new String[]{
-            ".SSSS.",
-            "SS..SS",
-            "S.AS.S",
-            "S.SS.S",
-            "SS..SS",
-            ".SSSS."});
+    /** Spot 1 (east) and spot 3 (west) hold the two runes; the accumulator sits on the centre. */
+    public static final Diagram TRAP = new Diagram("trap", "Trap Diagram", 200, Temple.Size.SMALL,
+            Map.of(1, "explosion", 3, "invisibility"), List.of(0), Behaviour.TRAP);
 
-    public static final Diagram HEALING = new Diagram("healing", "Healing Ring (medium 6x6)", Kind.HEALING, 250, new String[]{
-            ".SSSS.",
-            "S....S",
-            "S.A..S",
-            "S....S",
-            "S....S",
-            ".SSSS."});
+    public static final Diagram LAUNCH = new Diagram("launch", "Launch Circle", 150, Temple.Size.SMALL,
+            Map.of(1, "jump", 3, "speed"), List.of(0), Behaviour.LAUNCH);
 
-    public static final Diagram ANOMALY = new Diagram("anomaly", "Anomaly Circle (large 10x10)", Kind.ANOMALY, 800, new String[]{
-            "...SSSS...",
-            ".SS....SS.",
-            ".S..SS..S.",
-            "S..S..S..S",
-            "S.S.AS.S.S",
-            "S.S.SS.S.S",
-            "S..S..S..S",
-            ".S..SS..S.",
-            ".SS....SS.",
-            "...SSSS..."});
+    public static final Diagram DISGUISE = new Diagram("disguise", "Disguise Circle", 300, Temple.Size.MEDIUM,
+            Map.of(1, "light", 5, "mind"), List.of(0), Behaviour.DISGUISE);
+
+    public static final Diagram HEALING = new Diagram("healing", "Healing Ring", 250, Temple.Size.MEDIUM,
+            Map.of(1, "life", 5, "plant"), List.of(0), Behaviour.HEALING);
+
+    /** The centre holds a rune; two accumulators on the outer ring (spots 1 and 8, opposite each other) hold the mana. */
+    public static final Diagram ANOMALY = new Diagram("anomaly", "Anomaly Circle", 800, Temple.Size.LARGE,
+            Map.of(0, "chaos", 4, "lightning"), List.of(1, 8), Behaviour.ANOMALY);
 
     /** Smallest first. The order is also the order of the scrolls in the Rune Book. */
     public static final List<Diagram> ALL = List.of(TRAP, LAUNCH, DISGUISE, HEALING, ANOMALY);
 
-    public final String id;
-    public final String name;
-    public final Kind kind;
-    public final int manaCost;
-    public final int size;
-    /** Pattern cells as {dx, dz} offsets from the accumulator cell. */
-    public final int[][] cells;
-    /** The same cells in loop order around the accumulator, so the pattern can be drawn as one closed particle line. */
-    public final int[][] outline;
-    private final String[] rows;
-    private final int ac; // column of A
-    private final int ar; // row of A
-
-    private Diagram(String id, String name, Kind kind, int manaCost, String[] rows) {
-        this.id = id;
-        this.name = name;
-        this.kind = kind;
-        this.manaCost = manaCost;
-        this.rows = rows;
-        this.size = rows.length;
-        int aCol = 0;
-        int aRow = 0;
-        for (int r = 0; r < rows.length; r++) {
-            int c = rows[r].indexOf('A');
-            if (c >= 0) {
-                aCol = c;
-                aRow = r;
-            }
-        }
-        this.ac = aCol;
-        this.ar = aRow;
-        List<int[]> list = new ArrayList<>();
-        for (int r = 0; r < rows.length; r++) {
-            for (int c = 0; c < rows[r].length(); c++) {
-                if (rows[r].charAt(c) == 'S') list.add(new int[]{c - aCol, r - aRow});
-            }
-        }
-        this.cells = list.toArray(new int[0][]);
-
-        List<int[]> loop = new ArrayList<>(list);
-        loop.sort(Comparator.comparingDouble((int[] c) -> Math.atan2(c[1], c[0]))
-                .thenComparingInt(c -> c[0] * c[0] + c[1] * c[1]));
-        this.outline = loop.toArray(new int[0][]);
-    }
-
-    @Nullable
+    /** The scroll with this id, or null if there is none. */
     public static Diagram byId(String id) {
         for (Diagram d : ALL) {
             if (d.id.equals(id)) return d;
@@ -121,49 +76,56 @@ public final class Diagram {
         return null;
     }
 
-    private int col(BlockPos acc, BlockPos p) {
-        return p.getX() - acc.getX() + ac;
-    }
-
-    private int row(BlockPos acc, BlockPos p) {
-        return p.getZ() - acc.getZ() + ar;
-    }
-
-    /** Whether a point lies inside the diagram's square, on the accumulator's floor. */
-    public boolean covers(BlockPos acc, BlockPos p) {
-        int c = col(acc, p);
-        int r = row(acc, p);
-        return p.getY() == acc.getY() && c >= 0 && c < size && r >= 0 && r < size;
-    }
-
-    /** Whether a point is one of the pattern cells. */
-    public boolean isPatternCell(BlockPos acc, BlockPos p) {
-        return covers(acc, p) && rows[row(acc, p)].charAt(col(acc, p)) == 'S';
+    /** Whether a spot takes a Mana Accumulator instead of a rune. */
+    public boolean isAccumulator(int spot) {
+        return accumulators.contains(spot);
     }
 
     /**
-     * The score for the placed points, 0 to 100. Each point on a pattern cell adds one; each point off the
-     * pattern (inside the square) takes one away. The total is divided by the number of pattern cells.
+     * The score for the runes placed, 0 to 100. A rune on its right spot adds one; a rune on a wrong spot, or the wrong
+     * rune, takes one away. The total is divided by the number of runes the scroll needs.
      */
-    public int score(Collection<BlockPos> placed, BlockPos acc) {
-        int correct = 0;
-        int extra = 0;
-        for (BlockPos p : placed) {
-            if (isPatternCell(acc, p)) correct++;
-            else extra++;
+    public int score(Map<Integer, String> placed) {
+        int right = 0;
+        int wrong = 0;
+        for (Map.Entry<Integer, String> e : placed.entrySet()) {
+            if (e.getValue().equals(runes.get(e.getKey()))) right++;
+            else wrong++;
         }
-        return Math.max(0, correct - extra) * 100 / cells.length;
+        return Math.max(0, right - wrong) * 100 / runes.size();
     }
 
-    /** The whole square the diagram covers, a bit taller than a player. */
-    public AABB footprint(BlockPos acc) {
-        double x0 = acc.getX() - ac;
-        double z0 = acc.getZ() - ar;
-        return new AABB(x0, acc.getY() - 0.2, z0, x0 + size, acc.getY() + 2.5, z0 + size);
+    /** The placed runes in the form the interpreter reads. */
+    public static List<Placement> placements(Map<Integer, String> placed) {
+        List<Placement> out = new ArrayList<>();
+        for (Map.Entry<Integer, String> e : placed.entrySet()) {
+            out.add(new Placement(e.getKey(), e.getValue()));
+        }
+        return out;
     }
 
-    /** Middle of the footprint, at floor level. */
-    public Vec3 center(BlockPos acc) {
-        return new Vec3(acc.getX() - ac + size / 2.0, acc.getY(), acc.getZ() - ar + size / 2.0);
+    /** Text form of a set of runes for saving, for example "1:explosion;3:invisibility". */
+    public static String encode(Map<Integer, String> placed) {
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry<Integer, String> e : new TreeMap<>(placed).entrySet()) {
+            if (sb.length() > 0) sb.append(';');
+            sb.append(e.getKey()).append(':').append(e.getValue());
+        }
+        return sb.toString();
+    }
+
+    /** Reads what {@link #encode} wrote. Anything that does not parse is skipped. */
+    public static Map<Integer, String> decode(String text) {
+        Map<Integer, String> out = new TreeMap<>();
+        for (String part : text.split(";")) {
+            int colon = part.indexOf(':');
+            if (colon <= 0) continue;
+            try {
+                out.put(Integer.parseInt(part.substring(0, colon)), part.substring(colon + 1));
+            } catch (NumberFormatException ignored) {
+                // not a spot number: skip it
+            }
+        }
+        return out;
     }
 }

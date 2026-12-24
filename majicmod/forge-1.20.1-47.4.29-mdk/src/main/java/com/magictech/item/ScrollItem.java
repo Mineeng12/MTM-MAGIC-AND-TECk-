@@ -24,6 +24,8 @@ public class ScrollItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.literal("Diagram: " + diagram.name));
+        tooltip.add(Component.literal("Temple " + diagram.size.width + "x" + diagram.size.width + ", "
+                + diagram.runes.size() + " runes, " + diagram.accumulators.size() + " accumulator(s)"));
         tooltip.add(Component.literal("Put it in a Rune Book (hold it in your other hand and right-click the book)."));
     }
 }
